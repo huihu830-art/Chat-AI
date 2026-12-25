@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<title>Chat AI</title>
+<style>
+:root{--bg:#080d1b;--panel:#111d32;--line:#253956;--cyan:#65e6ff;--violet:#9b83ff;--txt:#eef5ff;--muted:#91a3bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20375d 0,#0d172b 42%,var(--bg) 75%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.14em}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#08101f;font-size:20px;box-shadow:0 0 24px #65e6ff44}
+.smallbtn{background:#172741;border:1px solid #ffffff1c;color:#c9eaff;border-radius:12px;padding:9px 11px;font-size:12px}
+main{flex:1;display:flex;flex-direction:column;overflow:auto;padding:18px 0 12px}
+.hero{text-align:center;padding:18px 0 12px}.orb{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#e6ffff 0,#65e6ff 13%,#6976ff 45%,#27205e 74%,#11172b 100%);box-shadow:0 0 25px #65e6ff66,0 0 65px #8870ff55;animation:float 4s ease-in-out infinite;position:relative}.orb:after{content:"";position:absolute;inset:-8px;border:1px solid #65e6ff66;border-radius:50%}@keyframes float{50%{transform:translateY(-6px)}}
+h1{font-size:24px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);margin:0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.quick button{background:linear-gradient(145deg,#172943,#101b30);border:1px solid #ffffff18;border-radius:14px;color:#dceaff;text-align:left;padding:13px;font-size:12px;min-height:60px}.quick span{display:block;color:var(--cyan);font-size:17px;margin-bottom:4px}
+#chat{display:flex;flex-direction:column;gap:11px;padding:8px 0 16px}.msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#14233c;border:1px solid #ffffff18;border-top-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#246b91,#5147a4);border-top-right-radius:5px}.msgtools{display:flex;gap:8px;margin-top:8px}.msgtools button{background:#263a58;border:0;border-radius:9px;color:#cfeaff;padding:6px 9px;font-size:11px}
+.status{text-align:center;color:#9fb1cc;font-size:11px;min-height:17px}
+.composer{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#080d1b 16%)}
+.inputrow{display:flex;align-items:center;gap:8px;background:#111e33;border:1px solid #6683aa66;border-radius:18px;padding:7px 8px 7px 13px;box-shadow:0 10px 35px #0005}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:15px;padding:9px 0}input::placeholder{color:#8192ad}
+.iconbtn,.send{width:42px;height:42px;border:0;border-radius:13px;display:grid;place-items:center;font-size:18px}.iconbtn{background:#20334f;color:#bdeeff}.send{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#08101f;font-weight:900}
+.foot{text-align:center;color:#71839f;font-size:10px;margin-top:8px}.note{font-size:11px;color:#a9bad1;text-align:center;line-height:1.45;padding:10px;border:1px dashed #58708d66;border-radius:12px;margin:10px 0 2px}
+button{cursor:pointer}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding-top:28px}.orb{width:112px;height:112px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div>CHAT AI</div><button class="smallbtn" id="newChat">＋ Cuộc trò chuyện mới</button></header>
+<main id="main">
+<section class="hero" id="hero"><div class="orb"></div><h1>Xin chào! Tôi là Chat AI</h1><p class="sub">Trợ lý AI cá nhân · Giao diện do bạn tự xây dựng</p></section>
+<div class="quick" id="quick">
+<button data-prompt="Giải thích trí tuệ nhân tạo thật dễ hiểu"><span>✧</span>Giải thích một chủ đề</button>
+<button data-prompt="Giúp tôi lên kế hoạch cho ngày hôm nay"><span>◷</span>Lên kế hoạch</button>
+<button data-prompt="Hãy viết một đoạn văn sáng tạo"><span>✎</span>Viết nội dung</button>
+<button data-prompt="Dạy tôi một điều thú vị"><span>◎</span>Khám phá điều mới</button>
+</div>
+<div id="chat"><div class="msg bot">Chào bạn! 👋 Mình là Chat AI.\n\nĐây là phiên bản tự lập trình: giao diện, lưu lịch sử trên thiết bị và chức năng giọng nói đã có. Bộ não AI trực tuyến sẽ được kết nối ở bước sau.</div></div>
+<div class="status" id="status"></div>
+<div class="note">Bản hiện tại chưa kết nối mô hình AI. Tin nhắn được lưu trên trình duyệt của thiết bị này.</div>
+</main>
+<div class="composer"><div class="inputrow"><button class="iconbtn" id="mic" aria-label="Nhập giọng nói">🎙</button><input id="prompt" placeholder="Nhắn tin cho Chat AI..." autocomplete="off"><button class="send" id="send" aria-label="Gửi">➤</button></div><div class="foot">CHAT AI · BẢN TỰ LẬP TRÌNH 1.1</div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),input=$('prompt'),chat=$('chat');
+let messages=JSON.parse(localStorage.getItem('chat-ai-history')||'[]');
+function save(){localStorage.setItem('chat-ai-history',JSON.stringify(messages.slice(-80)));}
+function bubble(text,role,saveIt=true){
+ const d=document.createElement('div');d.className='msg '+role;
+ const body=document.createElement('div');body.textContent=text;d.appendChild(body);
+ if(role==='bot'){const tools=document.createElement('div');tools.className='msgtools';const speak=document.createElement('button');speak.textContent='🔊 Đọc';speak.onclick=()=>say(text);tools.appendChild(speak);d.appendChild(tools);}
+ chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});
+ if(saveIt){messages.push({text,role});save();}
+}
+function say(text){if(!('speechSynthesis'in window)){alert('Trình duyệt chưa hỗ trợ đọc văn bản.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';speechSynthesis.speak(u);}
+function send(){const t=input.value.trim();if(!t)return;bubble(t,'user');input.value='';$('hero').style.display='none';$('quick').style.display='none';$('status').textContent='';setTimeout(()=>bubble('Mình đã nhận được tin nhắn. Đây là bản tự lập trình chưa kết nối mô hình AI nên chưa thể tạo câu trả lời thông minh.\n\nỞ bước tiếp theo, chúng ta sẽ tự viết phần máy chủ để kết nối API AI an toàn.','bot'),250);}
+$('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;input.focus();});
+$('newChat').onclick=()=>{messages=[];save();chat.innerHTML='';bubble('Cuộc trò chuyện mới đã bắt đầu. Bạn muốn hỏi gì?','bot',false);$('hero').style.display='block';$('quick').style.display='grid';};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR){alert('Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Bạn vẫn có thể dùng bàn phím đọc chính tả của iPhone.');return;}const r=new SR();r.lang='vi-VN';r.interimResults=false;r.onstart=()=>$('status').textContent='Đang nghe bạn nói…';r.onend=()=>$('status').textContent='';r.onerror=()=>{$('status').textContent='Không truy cập được micro. Hãy kiểm tra quyền Microphone.';};r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus();};r.start();};
+if(messages.length){$('hero').style.display='none';$('quick').style.display='none';chat.innerHTML='';messages.forEach(m=>bubble(m.text,m.role,false));}
+</script>
+</body></html>
